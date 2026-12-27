@@ -2,9 +2,14 @@ name: CI
 
 on:
   pull_request:
-    branches:
-      - dev
-      - main
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "Cargo.lock"
+      - "Cargo.toml"
+      - "deny.toml"
+      - "rust-toolchain.toml"
+      - "rustfmt.toml"
 
 permissions:
   contents: read
