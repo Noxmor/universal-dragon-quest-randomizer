@@ -38,7 +38,7 @@ jobs:
   platform-matrix:
     name: Define platform matrix
     needs: [changes]
-    if: needs.changes.outputs.rust == "true"
+    if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.platform-matrix.outputs.matrix }}
@@ -54,6 +54,7 @@ jobs:
 
   format:
     name: Format
+    needs: [changes]
     if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
 
@@ -69,6 +70,7 @@ jobs:
 
   deps:
     name: Dependencies
+    needs: [changes]
     if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -82,7 +84,7 @@ jobs:
 
   clippy:
     name: Clippy (${{ matrix.platform.target }}, ${{ matrix.profile }})
-    needs: [format, deps, platform-matrix]
+    needs: [changes, platform-matrix, format, deps]
     if: needs.changes.outputs.rust == 'true'
     runs-on: ${{ matrix.platform.os }}
     strategy:
@@ -110,7 +112,7 @@ jobs:
 
   test:
     name: Test (${{ matrix.platform.target }}, ${{ matrix.profile }})
-    needs: [format, deps, platform-matrix]
+    needs: [changes, platform-matrix, format, deps]
     if: needs.changes.outputs.rust == 'true'
     runs-on: ${{ matrix.platform.os }}
     strategy:
