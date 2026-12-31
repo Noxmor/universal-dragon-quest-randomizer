@@ -5,6 +5,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   platform-matrix:
     name: Define platform matrix
@@ -43,7 +47,6 @@ jobs:
         run: cargo build --release --locked --workspace --target ${{ matrix.platform.target }}
 
       - name: Discover binaries
-        shell: bash
         run: |
           cargo metadata --format-version 1 --no-deps --locked \
             | jq -r '.packages[] | .targets[] | select(.kind[] == "bin") | .name' \
@@ -52,7 +55,6 @@ jobs:
           cat "$RUNNER_TEMP/binaries.txt"
 
       - name: Package artifacts
-        shell: bash
         run: |
           target="${{ matrix.platform.target }}"
           outdir="target/${target}/release"
@@ -82,7 +84,6 @@ jobs:
           fi
 
       - name: Upload artifacts to GitHub Release
-        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
